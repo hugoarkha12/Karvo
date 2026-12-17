@@ -2,25 +2,26 @@
 
 /* ==========================================================================
    Arkha — design tokens
-   Sistema visual tomado de highalpha.com (fondo gris claro, tinta #171717,
-   titulares grandes en peso 400, radios de 6px, botones píldora) con el azul
-   de marca de Arkha como acento.
+   Identidad azul eléctrico + blanco (documento de rediseño V1.1): sin fondos
+   negros, texto en gris oscuro azulado y gris #666666 solo para texto
+   secundario. Estructura editorial heredada de highalpha.com (titulares en
+   peso 400, radios de 6px, botones píldora).
    ========================================================================== */
 
 @theme {
   /* Color */
-  --color-canvas: #f6f6f6;
+  --color-canvas: #f5f6ff;
   --color-surface: #ffffff;
-  --color-ink: #171717;
-  --color-ink-soft: #171717c2; /* 76 % — texto secundario */
-  --color-ink-muted: #17171799; /* 60 % — texto terciario */
-  --color-line: #cecece;
-  --color-graphite: #4a4d55; /* bordes sobre fondo oscuro */
-  --color-accent: #0052ff;
-  --color-accent-strong: #0043d6;
-  --color-accent-soft: #9db8ff;
-  --color-on-dark-soft: #ffffffc2;
-  --color-on-dark-muted: #ffffff99;
+  --color-ink: #14172b; /* gris oscuro azulado, nunca negro */
+  --color-ink-soft: #4a4e66; /* texto secundario */
+  --color-ink-muted: #666666; /* texto terciario: único uso del gris #666 */
+  --color-line: #d8daf0;
+  --color-graphite: #3a2cff; /* bordes sobre azul */
+  --color-accent: #1000ff;
+  --color-accent-strong: #0c00cc;
+  --color-accent-soft: #b4afff;
+  --color-on-dark-soft: #ffffffd9;
+  --color-on-dark-muted: #ffffffb3;
   --color-danger: #c4320a; /* mensajes de error en formularios */
 
   /* Forma y layout */
@@ -33,8 +34,8 @@
   --text-display-xxl: clamp(3.5rem, 1.65rem + 7.9vw, 8.75rem);
   --text-display-xxl--line-height: 1.02;
   --text-display-xxl--letter-spacing: -0.035em;
-  --text-display: clamp(2.75rem, 1.65rem + 4.7vw, 5.875rem);
-  --text-display--line-height: 1.06;
+  --text-display: clamp(2.25rem, 1.45rem + 3.4vw, 4.5rem); /* 36 → 72 px */
+  --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.03em;
   --text-h2: clamp(2.125rem, 1.77rem + 1.5vw, 3.125rem);
   --text-h2--line-height: 1.1;
@@ -61,73 +62,35 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --animate-glyph-bar: glyph-bar 2.4s var(--ease-in-out-quart) infinite;
-  --animate-glyph-orbit: glyph-orbit 4s var(--ease-in-out-quart) infinite;
-  --animate-glyph-dot: glyph-dot 2.4s ease-in-out infinite;
-  --animate-corridor-dot: corridor-dot 3.2s var(--ease-in-out-quart) infinite;
-  --animate-flow-dot: flow-dot 3.6s var(--ease-in-out-quart) infinite;
+  --animate-node-pulse: node-pulse 3.2s ease-in-out infinite;
+  --animate-route-flow: route-flow 2.4s linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
 
-  @keyframes glyph-bar {
+  /* Nodos de la red del hero: respiran con desfases distintos. */
+  @keyframes node-pulse {
     0%,
     100% {
-      transform: scaleY(1);
+      opacity: 0.45;
     }
     50% {
-      transform: scaleY(0.5);
+      opacity: 1;
     }
   }
 
-  @keyframes glyph-orbit {
+  /* Trazos discontinuos que avanzan: valor en movimiento por una ruta. */
+  @keyframes route-flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  @keyframes float {
     0%,
     100% {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translateX(22%);
-    }
-  }
-
-  @keyframes glyph-dot {
-    0%,
-    100% {
-      opacity: 0.25;
-    }
-    35% {
-      opacity: 1;
-    }
-  }
-
-  /* Pulso que baja por los pasos de la ilustración de Soluciones. Recorre su
-     tramo en el primer tercio del ciclo; con retrasos de 1/3 de ciclo entre
-     tramos, el pulso parece bajar de un paso al siguiente. */
-  @keyframes flow-dot {
-    0% {
-      top: 0%;
-      opacity: 0;
-    }
-    4%,
-    29% {
-      opacity: 1;
-    }
-    33.333%,
-    100% {
-      top: 100%;
-      opacity: 0;
-    }
-  }
-
-  @keyframes corridor-dot {
-    0% {
-      offset-distance: 0%;
-      opacity: 0;
-    }
-    10%,
-    90% {
-      opacity: 1;
-    }
-    100% {
-      offset-distance: 100%;
-      opacity: 0;
+      transform: translate3d(0, -0.5rem, 0);
     }
   }
 }
@@ -135,7 +98,7 @@
 /* next/font expone la familia como variable CSS en <html>; `inline` hace que la
    utilidad apunte a esa variable en lugar de resolverla en :root. */
 @theme inline {
-  --font-sans: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* ==========================================================================

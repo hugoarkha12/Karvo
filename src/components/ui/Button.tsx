@@ -3,10 +3,11 @@ import { ArrowIcon } from "./Icons";
 
 const variants = {
   accent: "bg-accent text-white hover:bg-accent-strong",
-  dark: "bg-ink text-white hover:bg-black",
+  dark: "bg-ink text-white hover:bg-accent",
   light: "bg-surface text-ink hover:bg-canvas",
   outline: "border border-ink text-ink hover:bg-ink hover:text-white",
-  "outline-light": "border border-white/60 text-white hover:bg-white hover:text-ink",
+  "outline-light": "border border-white/70 text-white hover:bg-white hover:text-accent",
+  white: "bg-white text-accent hover:bg-canvas",
 } as const;
 
 const sizes = {

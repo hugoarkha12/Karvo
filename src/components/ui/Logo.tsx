@@ -1,44 +1,56 @@
 import { cn } from "@/lib/utils";
 
-/** Símbolo de Arkha: tres píldoras verticales, la central más alta. */
+// Vectorizado provisional a partir de las imágenes de marca. Cuando llegue el
+// SVG maestro (ver "Pendientes de aprobación" del documento de rediseño),
+// basta con reemplazar estos trazos; ningún otro componente dibuja el logo.
+
+/** Símbolo de Arkha: una A con flecha integrada. Hereda `currentColor`. */
 export function ArkhaSymbol({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 40" fill="currentColor" className={className} aria-hidden focusable={false}>
-      <rect x="1" y="10" width="6" height="20" rx="3" />
-      <rect x="13" y="2" width="6" height="36" rx="3" />
-      <rect x="25" y="10" width="6" height="20" rx="3" />
-    </svg>
-  );
-}
-
-/** Wordmark A R K H A dibujado con trazos. */
-export function ArkhaWordmark({ className }: { className?: string }) {
-  return (
     <svg
-      viewBox="0 0 160 32"
-      fill="none"
+      viewBox="280 300 695 625"
+      fill="currentColor"
       stroke="currentColor"
-      strokeWidth={3.4}
-      strokeLinecap="round"
+      strokeWidth={16}
       strokeLinejoin="round"
       className={className}
       aria-hidden
       focusable={false}
     >
-      <path d="M6 28L18.5 4L31 28M11 19H26" />
-      <path d="M45 4V28M45 4H56.5C60.5 4 63.5 7 63.5 11C63.5 15 60.5 17.5 56.5 17.5H45M56 17.5L64.5 28" />
-      <path d="M78 4V28M78 16.5L91 4M82 12.5L92 28" />
-      <path d="M106 4V28M122 4V28M106 16H122" />
-      <path d="M134 28L146 4L158 28M139 19H153" />
+      <path d="M627 326L950 884L936 902L663 790L659 703L768 745L627 536L486 745L596 703L592 790L318 902L304 884Z" />
     </svg>
   );
 }
 
+/** Wordmark ARKHA en letras anchas y geométricas. */
+export function ArkhaWordmark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1050 155"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={22}
+      strokeLinejoin="miter"
+      strokeMiterlimit={2}
+      className={className}
+      aria-hidden
+      focusable={false}
+    >
+      <path d="M12 145L110 12L208 145M36 112H184" />
+      <path d="M250 145V10H335A42 42 0 0 1 335 94H250M327 94L392 145" />
+      <path d="M440 10V145M588 10L440 90M498 60L590 145" />
+      <path d="M640 10V145M780 10V145M640 77H780" />
+      <path d="M832 145L930 12L1028 145M856 112H1004" />
+    </svg>
+  );
+}
+
+/** Logo completo: símbolo + wordmark. El tamaño sale del `font-size` del contenedor. */
 export function ArkhaLogo({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <ArkhaSymbol className="h-[1.6em] w-auto" />
-      <ArkhaWordmark className="h-[0.95em] w-auto" />
+    <span className={cn("inline-flex items-center gap-[0.55em]", className)}>
+      <ArkhaSymbol className="h-[1.5em] w-auto" />
+      <ArkhaWordmark className="h-[0.7em] w-auto" />
     </span>
   );
 }
