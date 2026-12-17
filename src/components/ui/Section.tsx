@@ -3,7 +3,8 @@ import { Container } from "./Container";
 
 const tones = {
   canvas: "bg-canvas text-ink",
-  dark: "bg-ink text-white",
+  white: "bg-surface text-ink",
+  blue: "bg-accent text-white",
 } as const;
 
 export function Section({

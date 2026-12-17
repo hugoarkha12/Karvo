@@ -4,20 +4,20 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/es";
 import { Dialog } from "./Dialog";
-import { FounderForm } from "./FounderForm";
-import { DiagnosticForm } from "./DiagnosticForm";
-import { ArkhaDetails } from "./ArkhaDetails";
+import { LeadForm } from "./LeadForm";
 
-export type ModalName = "founder" | "diagnostic" | "arkha";
+export type ModalName = "pay" | "business";
 
 /**
- * Enlaces profundos: `arkha.lat/es#apply` abre directo la aplicación. Sirve
- * para compartir el formulario en correos o redes.
+ * Enlaces profundos: `arkha.lat/es#pay` abre directo el registro de Pay. Sirve
+ * para compartir el formulario en correos o redes. `#apply` y `#diagnostic`
+ * son los enlaces de la versión anterior del sitio.
  */
 const HASH_TO_MODAL: Record<string, ModalName> = {
-  "#apply": "founder",
-  "#diagnostic": "diagnostic",
-  "#arkha": "arkha",
+  "#pay": "pay",
+  "#business": "business",
+  "#apply": "pay",
+  "#diagnostic": "business",
 };
 
 const ModalContext = createContext<((name: ModalName) => void) | null>(null);
@@ -32,11 +32,13 @@ export function ModalProvider({
   locale,
   forms,
   closeLabel,
+  privacy,
   children,
 }: {
   locale: Locale;
   forms: Dictionary["forms"];
   closeLabel: string;
+  privacy: { href: string; label: string };
   children: React.ReactNode;
 }) {
   const [active, setActive] = useState<ModalName | null>(null);
@@ -59,28 +61,30 @@ export function ModalProvider({
     <ModalContext.Provider value={setActive}>
       {children}
 
-      <Dialog open={active === "founder"} onClose={close} closeLabel={closeLabel} size="lg">
-        <FounderForm
+      <Dialog open={active === "pay"} onClose={close} closeLabel={closeLabel}>
+        <LeadForm
+          kind="pay"
           locale={locale}
-          copy={forms.founder}
+          copy={forms.pay}
           requiredHint={forms.requiredHint}
           errorMessage={forms.error}
           closeLabel={closeLabel}
+          privacy={privacy}
           onDone={close}
         />
       </Dialog>
-      <Dialog open={active === "diagnostic"} onClose={close} closeLabel={closeLabel}>
-        <DiagnosticForm
+      <Dialog open={active === "business"} onClose={close} closeLabel={closeLabel} size="lg">
+        <LeadForm
+          kind="business"
           locale={locale}
-          copy={forms.diagnostic}
+          copy={forms.business}
+          options={{ volumeOptions: forms.business.volumeOptions }}
           requiredHint={forms.requiredHint}
           errorMessage={forms.error}
           closeLabel={closeLabel}
+          privacy={privacy}
           onDone={close}
         />
-      </Dialog>
-      <Dialog open={active === "arkha"} onClose={close} closeLabel={closeLabel}>
-        <ArkhaDetails copy={forms.arkha} />
       </Dialog>
     </ModalContext.Provider>
   );

@@ -4,7 +4,14 @@ import { after } from "next/server";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { es } from "@/i18n/dictionaries/es";
 import { en } from "@/i18n/dictionaries/en";
-import { LEAD_FIELDS, LEAD_TABLES, type FieldConfig, type LeadKind } from "./lead-fields";
+import {
+  HONEYPOT_FIELD,
+  LEAD_FIELDS,
+  LEAD_TABLES,
+  SELECT_OPTIONS,
+  type FieldConfig,
+  type LeadKind,
+} from "./lead-fields";
 import { getSupabaseAdmin } from "./supabase";
 import { notifyDiscord } from "./discord";
 
@@ -13,8 +20,8 @@ type Lead = Record<string, string | null>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Punto único de envío de los formularios (aplicación de founders y
- * diagnóstico de empresas). Es una Server Action: aunque la llame un
+ * Punto único de envío de los formularios (acceso anticipado de Pay,
+ * solicitud de Business y contacto). Es una Server Action: aunque la llame un
  * componente cliente, corre en el servidor, así que las llaves de Supabase y
  * la URL del webhook de Discord nunca llegan al navegador.
  *
@@ -33,6 +40,10 @@ export async function submitLead(
   // Una Server Action es un endpoint público: cualquiera puede llamarla con
   // otros datos, así que se revisa todo lo que llega, incluso los tipos.
   if (!Object.hasOwn(LEAD_TABLES, kind) || !hasLocale(locale)) return { ok: false };
+
+  // Señuelo anti-spam: si un bot lo llenó, se responde "ok" sin guardar nada
+  // para no darle pistas de que fue descartado.
+  if (formData.get(HONEYPOT_FIELD)) return { ok: true };
 
   const lead = parseLead(kind, formData);
   if (!lead) return { ok: false };
@@ -62,36 +73,47 @@ function parseLead(kind: LeadKind, formData: FormData): Lead | null {
   for (const field of LEAD_FIELDS[kind]) {
     const raw = formData.get(field.name);
     const value = typeof raw === "string" ? raw.trim() : "";
+    if (field.as === "checkbox") {
+      // Consentimiento: debe venir marcado; se guarda como "yes".
+      if (value !== "on") return null;
+      lead[field.name] = "yes";
+      continue;
+    }
     if (!value) {
       if (field.required) return null;
       lead[field.name] = null;
       continue;
     }
-    const clean = sanitize(field, value);
+    const clean = sanitize(kind, field, value);
     if (clean === null) return null;
     lead[field.name] = clean;
   }
   return lead;
 }
 
-function sanitize(field: FieldConfig, value: string): string | null {
+function sanitize(kind: LeadKind, field: FieldConfig, value: string): string | null {
   // Límites amplios para texto libre: frenan basura sin cortar respuestas reales.
   if (value.length > (field.as === "textarea" ? 5000 : 500)) return null;
-  if (field.name === "stage") return toSpanishStage(value);
+  if (field.as === "select") return toSpanishOption(kind, field.name, value);
   if (field.type === "email") return EMAIL_PATTERN.test(value) ? value : null;
   if (field.type === "url") return isWebUrl(value) ? value : null;
   return value;
 }
 
 /**
- * La etapa llega en el idioma del formulario. Se guarda siempre en español
- * (la fuente de verdad) para poder filtrar por etapa sin importar en qué
- * idioma se aplicó.
+ * Las opciones llegan en el idioma del formulario. Se guardan siempre en
+ * español (la fuente de verdad) para poder filtrar sin importar en qué idioma
+ * se escribió. Un valor que no esté en la lista se rechaza.
  */
-function toSpanishStage(value: string): string | null {
+function toSpanishOption(kind: LeadKind, name: string, value: string): string | null {
+  const options: Record<string, string> = SELECT_OPTIONS[kind as keyof typeof SELECT_OPTIONS] ?? {};
+  const key = options[name];
+  if (!key) return null;
+  const listOf = (dictionary: typeof es) =>
+    (dictionary.forms[kind] as unknown as Record<string, string[]>)[key] ?? [];
   for (const dictionary of [es, en]) {
-    const index = dictionary.forms.founder.stageOptions.indexOf(value);
-    if (index !== -1) return es.forms.founder.stageOptions[index] ?? null;
+    const index = listOf(dictionary).indexOf(value);
+    if (index !== -1) return listOf(es)[index] ?? null;
   }
   return null;
 }

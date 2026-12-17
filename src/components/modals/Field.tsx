@@ -11,15 +11,44 @@ export function Field({
   placeholder,
   options,
   requiredHint,
+  consentLink,
 }: {
   config: FieldConfig;
   label: string;
   placeholder?: string;
   options?: string[];
   requiredHint: string;
+  /** Enlace al aviso de privacidad junto al consentimiento. */
+  consentLink?: { href: string; label: string };
 }) {
   const { name, as = "input", type = "text", required, autoComplete, wide } = config;
   const id = `field-${name}`;
+
+  if (as === "checkbox") {
+    return (
+      <div className={cn("flex items-start gap-3", wide && "sm:col-span-2")}>
+        <input
+          id={id}
+          name={name}
+          type="checkbox"
+          required={required}
+          className="mt-1 size-5 shrink-0 accent-accent"
+        />
+        <label htmlFor={id} className="text-[0.9375rem] leading-snug text-ink-soft">
+          {label}
+          {consentLink && (
+            <>
+              {" "}
+              <a href={consentLink.href} target="_blank" rel="noopener" className="text-accent underline">
+                {consentLink.label}
+              </a>
+            </>
+          )}
+          {required && <span className="sr-only"> ({requiredHint})</span>}
+        </label>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("flex flex-col gap-2", wide && "sm:col-span-2")}>
@@ -47,9 +76,13 @@ export function Field({
             id={id}
             name={name}
             required={required}
-            defaultValue={options?.[0]}
+            defaultValue=""
             className={cn(control, "min-h-14 appearance-none pr-12")}
           >
+            {/* Primera opción vacía: obliga a elegir si es obligatorio y permite omitir si no. */}
+            <option value="" disabled={required}>
+              {placeholder}
+            </option>
             {options?.map((option) => (
               <option key={option} value={option}>
                 {option}

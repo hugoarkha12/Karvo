@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { LOCALE_COOKIE, locales, type Locale } from "@/i18n/config";
 
@@ -21,6 +22,10 @@ export function LanguageSwitch({
   tone?: "dark" | "light";
   className?: string;
 }) {
+  // Mantiene la sección al cambiar de idioma: /es/pay → /en/pay.
+  const pathname = usePathname();
+  const rest = pathname.replace(/^\/(es|en)(?=\/|$)/, "");
+
   return (
     <div role="group" aria-label={label} className={cn("flex items-center gap-1.5", className)}>
       {locales.map((locale, index) => {
@@ -33,7 +38,7 @@ export function LanguageSwitch({
               </span>
             )}
             <a
-              href={`/${locale}`}
+              href={`/${locale}${rest}`}
               hrefLang={locale}
               lang={locale}
               aria-label={NAMES[locale]}

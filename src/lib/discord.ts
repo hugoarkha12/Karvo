@@ -8,16 +8,20 @@ type Lead = Record<string, string | null>;
 // Discord solo sirve para enterarse al instante: el mensaje lleva un resumen y
 // el registro completo vive en Supabase. Los nombres de los campos salen del
 // diccionario en español, así coinciden con lo que ve quien llena el formulario.
-const SUMMARY: Record<LeadKind, { title: string; fields: string[]; long: string }> = {
-  founder: {
-    title: "Nueva aplicación de founder",
-    fields: ["name", "company", "email", "stage", "revenue", "linkedin", "pitchDeck"],
-    long: "whatBuilding",
+const SUMMARY: Record<LeadKind, { title: string; fields: string[]; long?: string }> = {
+  pay: {
+    title: "Nuevo registro de acceso anticipado: ARKHA Pay",
+    fields: ["email", "country", "useCase"],
   },
-  diagnostic: {
-    title: "Nueva solicitud de diagnóstico Arkha AI",
-    fields: ["company", "contact", "email", "industry"],
-    long: "challenge",
+  business: {
+    title: "Nueva solicitud: ARKHA Business",
+    fields: ["name", "email", "company", "country", "volume"],
+    long: "need",
+  },
+  contact: {
+    title: "Nuevo mensaje de contacto",
+    fields: ["name", "email", "type"],
+    long: "message",
   },
 };
 
@@ -58,7 +62,7 @@ export async function notifyDiscord(kind: LeadKind, locale: Locale, lead: Lead) 
       embeds: [
         {
           title: summary.title,
-          color: 0x0052ff,
+          color: 0x1000ff,
           fields: [
             ...summary.fields.map((name) => ({
               name: label(kind, name),
@@ -66,7 +70,9 @@ export async function notifyDiscord(kind: LeadKind, locale: Locale, lead: Lead) 
               inline: true,
             })),
             { name: "Idioma", value: locale.toUpperCase(), inline: true },
-            { name: label(kind, summary.long), value: truncate(lead[summary.long]) },
+            ...(summary.long
+              ? [{ name: label(kind, summary.long), value: truncate(lead[summary.long]) }]
+              : []),
           ],
           footer: { text: `Registro completo en Supabase → ${LEAD_TABLES[kind]}` },
           timestamp: new Date().toISOString(),

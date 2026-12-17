@@ -4,6 +4,7 @@ const variants = {
   soft: "bg-line/60 text-ink",
   white: "bg-surface text-ink",
   dark: "bg-ink text-white",
+  "soft-light": "bg-white/15 text-white",
   accent: "bg-accent text-white",
   outline: "border border-ink/80 text-ink",
   "outline-light": "border border-white/50 text-white",
