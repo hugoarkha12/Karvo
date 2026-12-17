@@ -1,663 +1,647 @@
 // Diccionario base. `en.ts` debe tener exactamente la misma forma: el tipo
 // `Dictionary` se deriva de este archivo y TypeScript marca cualquier
 // diferencia entre idiomas.
+//
+// Fuente del copy: "ARKHA · Rediseño de arkha.lat" (V1.1). Reglas del
+// documento: presentar los prototipos como tales y no afirmar disponibilidad,
+// licencias, clientes, socios, tarifas ni tiempos que no estén demostrados.
+// Los `href` van sin idioma (`/pay`); los componentes los resuelven con `href()`.
 
 export const es = {
   meta: {
-    title: "Arkha: Construimos las empresas del futuro",
-    description:
-      "Arkha es un venture studio que utiliza inteligencia artificial, tecnología, capital y talento para descubrir oportunidades y construir compañías de alto potencial en Latinoamérica. También desarrollamos software e implementamos IA para empresas.",
+    siteName: "ARKHA",
     ogDescription:
-      "Arkha es un venture studio que descubre oportunidades, construye tecnología y crea compañías diseñadas para los mercados de la próxima generación.",
+      "Tecnología blockchain e inteligencia artificial para que mover valor sea más sencillo, eficiente y accesible. Empezamos por los pagos internacionales.",
     keywords: [
-      "Arkha",
-      "Venture Studio",
+      "ARKHA",
+      "ARKHA Pay",
+      "ARKHA Business",
+      "pagos internacionales",
+      "blockchain",
+      "inteligencia artificial",
       "México",
       "Latinoamérica",
-      "Tijuana",
-      "Inteligencia Artificial",
-      "Desarrollo de software",
-      "Automatización con IA",
-      "Agentes de IA",
-      "Startups",
-      "Arkha",
     ],
+    pages: {
+      home: {
+        title: "ARKHA: mueve valor como información",
+        description:
+          "Estamos construyendo tecnología blockchain e inteligencia artificial para hacer que mover valor sea más sencillo, eficiente y accesible. Empezamos por los pagos internacionales.",
+      },
+      pay: {
+        title: "ARKHA Pay: tu dinero, sin fronteras",
+        description:
+          "Estamos desarrollando una experiencia para enviar, recibir y mantener dinero digital sin tener que entender la complejidad de las redes financieras. En desarrollo.",
+      },
+      business: {
+        title: "ARKHA Business: negocios globales, finanzas conectadas",
+        description:
+          "Estamos construyendo una plataforma para que las empresas gestionen pagos internacionales y automaticen operaciones financieras con mayor control y claridad. En desarrollo.",
+      },
+      technology: {
+        title: "Tecnología: ARKHA Settlement Engine",
+        description:
+          "Una infraestructura inteligente para mover valor: blockchain, enrutamiento, inteligencia artificial y seguridad como requisitos de diseño.",
+      },
+      about: {
+        title: "Nosotros: origen, misión y equipo de ARKHA",
+        description:
+          "ARKHA está inspirado en arkhḗ, concepto griego que significa origen, principio o fundamento. Construimos desde México con una visión global.",
+      },
+      contact: {
+        title: "Contacto: ARKHA",
+        description:
+          "Escríbenos si eres usuario, empresa, aliado o inversionista. Cuéntanos qué te interesa y te responderemos.",
+      },
+      privacy: {
+        title: "Aviso de privacidad: ARKHA",
+        description: "Qué datos recopilamos en este sitio, para qué los usamos y cómo contactarnos.",
+      },
+      terms: {
+        title: "Términos de uso: ARKHA",
+        description: "Condiciones de uso de este sitio informativo y alcance de los productos en desarrollo.",
+      },
+    },
   },
 
   common: {
     close: "Cerrar",
-    prev: "Anterior",
-    next: "Siguiente",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     language: "Idioma",
     skipToContent: "Saltar al contenido",
-    home: "Arkha, inicio",
+    home: "ARKHA, inicio",
     backToTop: "Volver arriba",
+    inDevelopment: "En desarrollo",
+    demo: "Demo · datos ficticios",
+    conceptual: "Visualización conceptual",
+    planned: "Previsto",
+    mainNav: "Principal",
+    footerNav: "Pie de página",
   },
 
   nav: {
+    products: {
+      label: "Productos",
+      items: [
+        { label: "ARKHA Pay", href: "/pay", desc: "Para personas" },
+        { label: "ARKHA Business", href: "/business", desc: "Para empresas" },
+      ],
+    },
     links: [
-      { label: "Tesis", href: "#tesis" },
-      { label: "Cómo construimos", href: "#como-construimos" },
-      { label: "Ventures", href: "#ventures" },
-      { label: "Arkha AI", href: "#arkha-ai" },
-      { label: "Soluciones", href: "#soluciones" },
-      { label: "Empresas", href: "#empresas" },
+      { label: "Tecnología", href: "/technology" },
+      { label: "Nosotros", href: "/about" },
     ],
-    cta: "Construir",
-    mobileCta: "Construir con Arkha",
+    cta: "Acceso anticipado",
+    ctaHref: "/#acceso",
   },
 
-  hero: {
-    location: "México · Latinoamérica",
-    line1: "Construimos las empresas",
-    line2: "del futuro.",
-    subheadline:
-      "Arkha es un venture studio que descubre oportunidades, construye tecnología y crea compañías diseñadas para los mercados de la próxima generación.",
-    cards: [
-      {
-        key: "studio",
-        title: "Arkha Studio",
-        desc: "Identificamos oportunidades y construimos compañías desde cero.",
-        href: "#studio",
-      },
-      {
-        key: "ventures",
-        title: "Arkha Ventures",
-        desc: "Construimos junto a founders excepcionales con tecnología, IA y capital.",
-        href: "#arkha-ventures",
-      },
-      {
-        key: "ai",
-        title: "Arkha AI",
-        desc: "Llevamos la IA a empresas reales y convertimos sus fricciones en nuevas compañías.",
-        href: "#arkha-ai",
-      },
-      {
-        key: "solutions",
-        title: "Soluciones",
-        desc: "Automatizamos procesos y desarrollamos software con IA para tu empresa.",
-        href: "#soluciones",
-      },
-    ],
-  },
-
-  thesis: {
-    eyebrow: "Nuestra tesis",
-    headline: "Las grandes compañías comienzan con grandes oportunidades.",
-    intro:
-      "Creemos que las próximas grandes compañías de Latinoamérica se construirán de una manera diferente.",
-    shifts: [
-      {
-        title: "Equipos más pequeños.",
-        desc: "Equipos hiperdensos en talento ejecutan con mayor velocidad y menor fricción burocrática.",
-      },
-      {
-        title: "Tecnología más poderosa.",
-        desc: "Infraestructura moderna que permite a pocos ingenieros lograr lo que antes tomaba cientos.",
-      },
-      {
-        title: "Inteligencia artificial desde el núcleo.",
-        desc: "La IA concebida como cimiento operativo y motor de producto, no como un agregado cosmético.",
-      },
-      {
-        title: "Experimentación más rápida.",
-        desc: "Ciclos de validación e iteración reducidos drásticamente de trimestres a días.",
-      },
-      {
-        title: "Ambición global.",
-        desc: "Nacer en la frontera con mentalidad internacional y estándares técnicos mundiales.",
-      },
-    ],
-    conclusion:
-      "Arkha combina tecnología, talento, capital y conocimiento de mercado para convertir oportunidades reales en compañías.",
-    equationTitle: "Arkha es la combinación de",
-    equation: ["Venture Studio", "AI", "Tecnología", "Capital", "Network"],
-    notTitle: "Qué no somos",
-    notList: [
-      "Una aceleradora tradicional",
-      "Una escuela",
-      "Un VC tradicional",
-    ],
-  },
-
-  method: {
-    eyebrow: "Cómo construimos",
-    headline: "De una oportunidad a una compañía.",
-    subtitle:
-      "Un proceso metódico, disciplinado e implacable para transformar hipótesis en organizaciones sostenibles.",
-    steps: [
-      {
-        title: "Descubrir",
-        desc: "Identificamos problemas, mercados y oportunidades que valen la pena construir.",
-        tags: ["Exploración", "Análisis"],
-      },
-      {
-        title: "Validar",
-        desc: "Trabajamos con clientes y mercados reales para comprobar que la oportunidad existe.",
-        tags: ["Evidencia directa"],
-      },
-      {
-        title: "Construir",
-        desc: "Combinamos talento, ingeniería e inteligencia artificial para crear el producto.",
-        tags: ["Ingeniería", "IA"],
-      },
-      {
-        title: "Lanzar",
-        desc: "Convertimos oportunidades validadas en compañías y reunimos al equipo necesario para llevarlas adelante.",
-        tags: ["Founding team", "Spinout"],
-      },
-      {
-        title: "Escalar",
-        desc: "Aportamos capital, tecnología, talento, estrategia y red para acelerar su crecimiento.",
-        tags: ["Aceleración global"],
-      },
-    ],
-  },
-
-  ai: {
-    eyebrow: "Inteligencia artificial",
-    headline: "La inteligencia artificial es nuestro multiplicador.",
-    intro: [
-      "La IA está cambiando radicalmente la economía de construir una compañía.",
-      "Permite investigar más rápido, desarrollar productos con equipos más pequeños, automatizar operaciones y experimentar a una velocidad que antes no era posible.",
-    ],
-    realityNote: "Arkha está construido alrededor de esta nueva realidad.",
-    vectors: [
-      {
-        title: "Research",
-        role: "Exploración y datos",
-        desc: "Análisis acelerado de mercados, síntesis de normativas y detección profunda de fricciones operativas.",
-      },
-      {
-        title: "Product",
-        role: "Diseño y UX",
-        desc: "Definición ágil de arquitectura funcional, generación de prototipos y pruebas de interacción continuas.",
-      },
-      {
-        title: "Engineering",
-        role: "Código y sistemas",
-        desc: "Desarrollo asistido, generación automatizada de pruebas y despliegue continuo de software robusto.",
-      },
-      {
-        title: "Operations",
-        role: "Eficiencia de flujo",
-        desc: "Automatización de flujos administrativos, conciliación de datos y orquestación de procesos internos.",
-      },
-      {
-        title: "Growth",
-        role: "Distribución",
-        desc: "Segmentación algorítmica, experimentación en canales de adquisición y análisis de cohortes en tiempo real.",
-      },
-      {
-        title: "Intelligence",
-        role: "Decisión estratégica",
-        desc: "Modelos integrados en la toma de decisiones estratégicas y monitoreo proactivo de señales de mercado.",
-      },
-    ],
-    note: "Desplegamos herramientas y capacidades de IA validadas operativamente en producción, evitando afirmaciones especulativas.",
-  },
-
-  models: {
-    eyebrow: "Dos formas de construir",
-    headline: "Dos caminos. Una misma misión.",
-    subtitle:
-      "Diseñamos dos mecanismos complementarios para crear compañías tecnológicas de alto impacto.",
-    studio: {
-      badge: "Construcción interna",
-      title: "Arkha Studio",
-      subhead: "Construimos desde cero.",
-      desc: "Identificamos oportunidades, validamos mercados y construimos nuevas compañías desde cero.",
-      cta: "Conoce cómo construimos",
-      highlights: [
-        "Ideación y validación interna",
-        "Arquitectura de software y prototipado propio",
-        "Reclutamiento de co-founders operadores",
-        "Capital semilla de incubación",
+  home: {
+    hero: {
+      eyebrow: "Blockchain · Inteligencia artificial",
+      title: "Mueve valor como información.",
+      body: "Estamos construyendo tecnología blockchain e inteligencia artificial para hacer que mover valor sea más sencillo, eficiente y accesible. Empezamos por los pagos internacionales.",
+      primaryCta: "Explora ARKHA",
+      primaryHref: "/#productos",
+      secondaryCta: "Acceso anticipado",
+      secondaryHref: "/#acceso",
+      visualAlt:
+        "Red abstracta de nodos y trayectorias que convergen en el símbolo de ARKHA, una A con una flecha integrada.",
+    },
+    thesis: {
+      eyebrow: "Tesis",
+      headline: "La información se mueve libremente. El valor todavía encuentra barreras.",
+      body: "Las redes financieras están fragmentadas. Nuestra hipótesis es que una infraestructura interoperable, inteligente y programable puede reducir la fricción de mover valor entre personas, empresas y sistemas.",
+      points: [
+        { title: "Interoperable", desc: "Conectar redes y proveedores en lugar de depender de una sola ruta." },
+        { title: "Inteligente", desc: "Comparar opciones y explicar costos antes de mover un solo peso." },
+        { title: "Programable", desc: "Reglas claras y verificables para cada operación." },
       ],
     },
-    ventures: {
-      badge: "Co-building con founders",
-      title: "Arkha Ventures",
-      subhead: "Construimos junto a founders excepcionales.",
-      desc: "Trabajamos con emprendedores ambiciosos aportando tecnología, IA, capital, estrategia y red para construir compañías extraordinarias.",
-      cta: "Aplica a Arkha",
-      highlights: [
-        "Acompañamiento a founders ambiciosos",
-        "Inyección de capacidad técnica e IA",
-        "Validación acelerada de mercado",
-        "Acceso a red institucional y capital",
+    products: {
+      eyebrow: "Productos",
+      headline: "Una nueva forma de mover dinero.",
+      sub: "Dos productos, una infraestructura.",
+      items: [
+        {
+          key: "pay",
+          name: "ARKHA Pay",
+          audience: "Para personas",
+          desc: "Enviar, recibir y mantener dinero digital sin tener que entender la complejidad de las redes financieras.",
+          cta: "Conocer Pay",
+          href: "/pay",
+        },
+        {
+          key: "business",
+          name: "ARKHA Business",
+          audience: "Para empresas",
+          desc: "Gestionar pagos internacionales y automatizar operaciones financieras con mayor control y claridad.",
+          cta: "Conocer Business",
+          href: "/business",
+        },
       ],
     },
-  },
-
-  arkhaAi: {
-    eyebrow: "Arkha AI",
-    headline: "La transformación de empresas revela las oportunidades del futuro.",
-    body: [
-      "Trabajamos con empresas y PYMEs para identificar dónde la inteligencia artificial puede transformar sus operaciones, productos y modelos de negocio.",
-      "Al estar cerca de empresas reales, podemos identificar problemas que se repiten en diferentes industrias y que pueden convertirse en nuevas oportunidades de negocio.",
-    ],
-    flowTitle: "El ciclo de descubrimiento a nuevas compañías",
-    flow: [
-      { name: "Empresa", desc: "Operaciones del mundo real con fricciones complejas." },
-      { name: "AI Assessment", desc: "Diagnóstico profundo de viabilidad tecnológica y automatización." },
-      { name: "Problema", desc: "Identificación del cuello de botella crítico y repetible." },
-      { name: "Oportunidad", desc: "Validación de mercado multi-empresa e impacto económico." },
-      { name: "Nueva compañía", desc: "Desarrollo y spinout de una solución tecnológica escalable." },
-    ],
-    note: "Implementamos soluciones que resuelven fricciones reales y, cuando un problema se repite en varias empresas, lo convertimos en una compañía independiente.",
-    cta: "Explora Arkha AI",
-  },
-
-  // Apartado de servicios tecnológicos para empresas (#soluciones).
-  solutions: {
-    eyebrow: "Soluciones",
-    headline: "Soluciones tecnológicas para empresas que quieren avanzar",
-    body: [
-      "Ayudamos a las empresas a automatizar procesos, conectar sus sistemas y desarrollar soluciones de inteligencia artificial que convierten tareas manuales en operaciones más eficientes.",
-      "Diseñamos e implementamos tecnología adaptada a las necesidades de cada negocio, desde automatizaciones puntuales hasta sistemas de software completos.",
-    ],
-    tagline: "Menos trabajo manual. Más capacidad para crecer.",
-    primary: "Agenda una consulta",
-    secondary: "Explora nuestros servicios",
-    // Ilustración: una automatización típica, con revisión humana.
-    flow: {
-      caption: "Ejemplo ilustrativo de una automatización con IA",
+    tech: {
+      eyebrow: "Tecnología compartida",
+      headline: "Una infraestructura inteligente para mover valor.",
+      body: "Pay y Business comparten un mismo motor propuesto: ARKHA Settlement Engine. Estos son los pasos que recorre una operación.",
       steps: [
-        "Llega una solicitud, factura o documento",
-        "La IA extrae y clasifica la información",
-        "Tu equipo revisa y aprueba",
-        "Se registra en tu CRM o ERP",
+        { title: "Intención de pago", desc: "La persona o la empresa indica qué quiere mover." },
+        { title: "Validación y autorización", desc: "Se revisan reglas, límites y permisos." },
+        { title: "Rutas y liquidez", desc: "Se comparan rutas por costo, tiempo, riesgo y disponibilidad." },
+        { title: "Ejecución", desc: "Mediante un proveedor o red compatible." },
+        { title: "Registro y conciliación", desc: "Cada operación queda trazada." },
+      ],
+      note: "Módulos previstos; no todos son integraciones implementadas.",
+      cta: "Ver la tecnología",
+      href: "/technology",
+    },
+    useCases: {
+      eyebrow: "Casos de uso",
+      headline: "Escenarios que queremos resolver.",
+      note: "Son escenarios potenciales, no testimonios ni clientes.",
+      groups: [
+        {
+          title: "Personas",
+          items: [
+            "Freelancers que reciben pagos internacionales.",
+            "Trabajadores remotos que cobran desde otro país.",
+            "Personas con familiares en otros países.",
+          ],
+        },
+        {
+          title: "Empresas",
+          items: [
+            "Importadores y exportadores.",
+            "Pymes con proveedores internacionales.",
+            "Negocios digitales con clientes en varios países.",
+          ],
+        },
       ],
     },
-    servicesTitle: "Nuestros servicios",
-    services: [
-      {
-        key: "automation",
-        title: "Automatización de procesos con IA",
-        desc: "Automatizamos tareas repetitivas para que tu equipo dedique menos tiempo a procesos manuales y más a actividades de valor.",
-        items: [
-          "Automatización de tareas administrativas y operativas.",
-          "Procesamiento de documentos y extracción de datos.",
-          "Clasificación de información y generación de reportes.",
-          "Flujos de trabajo automatizados entre herramientas.",
-          "Agentes de IA para ejecutar tareas específicas.",
-        ],
-      },
-      {
-        key: "agents",
-        title: "Agentes de IA para empresas",
-        desc: "Desarrollamos asistentes inteligentes que ayudan a los equipos a acceder a información, atender solicitudes y ejecutar tareas dentro de sus procesos de trabajo.",
-        items: [
-          "Asistentes empresariales conectados a documentos y bases de conocimiento.",
-          "Agentes para atención al cliente y soporte interno.",
-          "Automatización de seguimiento comercial.",
-          "Asistentes para ventas y operaciones.",
-          "Integración de modelos de IA en sistemas existentes.",
-        ],
-      },
-      {
-        key: "software",
-        title: "Desarrollo de software a medida",
-        desc: "Convertimos necesidades empresariales en productos digitales diseñados para resolver problemas reales.",
-        items: [
-          "Aplicaciones web y plataformas empresariales.",
-          "Portales para clientes y proveedores.",
-          "Paneles administrativos y sistemas internos.",
-          "MVP para startups y nuevos productos digitales.",
-          "Desarrollo de APIs y servicios backend.",
-        ],
-      },
-      {
-        key: "integrations",
-        title: "Integración de sistemas y APIs",
-        desc: "Conectamos las herramientas que tu empresa ya utiliza para reducir la duplicación de información y mejorar el flujo de trabajo entre sistemas.",
-        items: [
-          "Integración de CRM, ERP y plataformas comerciales.",
-          "Conexiones entre aplicaciones mediante APIs.",
-          "Sincronización de datos entre sistemas.",
-          "Automatización de procesos entre múltiples herramientas.",
-          "Integración de servicios de terceros.",
-        ],
-      },
-      {
-        key: "sales",
-        title: "Automatización comercial y atención al cliente",
-        desc: "Ayudamos a los equipos comerciales a responder más rápido, organizar sus oportunidades y mantener un seguimiento consistente.",
-        items: [
-          "Captura y clasificación de prospectos.",
-          "Seguimientos automatizados por correo y otros canales compatibles.",
-          "Asignación y actualización de oportunidades en el CRM.",
-          "Automatización de agendas y recordatorios.",
-          "Reportes de actividad y rendimiento comercial.",
-        ],
-      },
-      {
-        key: "consulting",
-        title: "Consultoría e implementación de IA",
-        desc: "Identificamos oportunidades reales para aplicar inteligencia artificial y acompañamos su implementación, desde la evaluación inicial hasta la puesta en producción.",
-        items: [
-          "Diagnóstico de procesos y oportunidades de automatización.",
-          "Diseño de soluciones de IA.",
-          "Selección e integración de herramientas tecnológicas.",
-          "Desarrollo de pruebas de concepto.",
-          "Implementación, evaluación y mejora de soluciones.",
-        ],
-      },
-    ],
-    processTitle: "Cómo trabajamos",
-    process: [
-      { title: "Entendemos el problema.", desc: "Analizamos tus procesos, herramientas y objetivos." },
-      { title: "Diseñamos la solución.", desc: "Definimos el alcance, la tecnología y los resultados que se medirán." },
-      { title: "Desarrollamos e integramos.", desc: "Construimos la solución y la conectamos con tus sistemas." },
-      { title: "Medimos y mejoramos.", desc: "Evaluamos el funcionamiento y optimizamos la implementación." },
-    ],
+    vision: {
+      eyebrow: "Visión",
+      headline: "Los pagos son el comienzo.",
+      body: "Presentamos una evolución conceptual, no un calendario de lanzamientos.",
+      stages: [
+        { title: "Aplicaciones", desc: "Pay y Business resuelven casos concretos." },
+        { title: "Infraestructura compartida", desc: "Un motor común que ambos productos usan." },
+        { title: "Protocolos propios", desc: "Posible evolución si hay necesidad demostrada." },
+        { title: "Valor programable", desc: "Reglas y automatización sobre el valor mismo." },
+      ],
+      disclaimer:
+        "Tokenización, contratos inteligentes, ARKHA Protocol y ARKHA Intelligence son posibilidades futuras: no son productos disponibles ni compromisos de lanzamiento.",
+    },
+    origin: {
+      eyebrow: "Origen",
+      headline: "Construimos desde México con una visión global.",
+      body: "ARKHA está inspirado en arkhḗ, concepto griego que significa origen, principio o fundamento. Nacimos con la convicción de que el movimiento del valor necesita nuevos fundamentos tecnológicos.",
+      cta: "Conoce ARKHA",
+      href: "/about",
+    },
+    access: {
+      eyebrow: "Acceso anticipado",
+      headline: "Sé de los primeros en probar ARKHA.",
+      body: "Registrarte no abre una cuenta ni garantiza disponibilidad: nos permite avisarte cuando haya novedades.",
+      cards: [
+        {
+          key: "pay",
+          title: "ARKHA Pay",
+          desc: "Para personas que envían o reciben dinero entre países.",
+          cta: "Únete al acceso anticipado",
+        },
+        {
+          key: "business",
+          title: "ARKHA Business",
+          desc: "Para empresas con operaciones internacionales.",
+          cta: "Hablemos de tus operaciones",
+        },
+      ],
+    },
+  },
+
+  pay: {
+    hero: {
+      eyebrow: "ARKHA Pay",
+      title: "Tu dinero. Sin fronteras.",
+      body: "Estamos desarrollando una experiencia para enviar, recibir y mantener dinero digital, sin que tengas que entender la complejidad de las redes financieras.",
+      cta: "Únete al acceso anticipado",
+    },
+    capabilities: {
+      eyebrow: "Capacidades previstas",
+      headline: "Lo que estamos construyendo.",
+      note: "Son capacidades previstas; la disponibilidad dependerá de cada país y de proveedores habilitados.",
+      items: [
+        "Saldo en dólares digitales y consulta de movimientos.",
+        "Envíos y recepción internacional mediante destinatarios y redes compatibles.",
+        "Cotización previa: importe, moneda, comisiones, tipo de cambio y tiempo estimado.",
+        "Depósitos y retiros mediante proveedores habilitados, según país y disponibilidad.",
+        "Asistente inteligente para preparar operaciones, comparar opciones y explicar costos, con confirmación explícita antes de ejecutar.",
+      ],
+    },
+    screens: {
+      eyebrow: "Experiencia",
+      headline: "Así imaginamos la experiencia.",
+      body: "Pantallas de demostración con datos ficticios. No muestran transferencias reales.",
+      labels: ["Inicio con saldo", "Envío con cotización", "Revisión de la operación"],
+    },
+    useCases: {
+      eyebrow: "Casos de uso",
+      headline: "Para quién estamos construyendo.",
+      note: "Escenarios potenciales, no testimonios.",
+      items: [
+        { title: "Freelancers", desc: "Reciben pagos internacionales sin perder de vista cuánto llegará." },
+        { title: "Trabajadores remotos", desc: "Cobran de un empleador en otro país y mantienen su saldo en dólares digitales." },
+        { title: "Familias", desc: "Personas con familiares en otros países que envían y reciben dinero con claridad." },
+      ],
+    },
     cta: {
-      headline: "¿Tienes un proceso que debería funcionar mejor?",
-      body: "Cuéntanos qué necesita tu empresa. Evaluaremos el problema y te propondremos una solución tecnológica acorde con tus objetivos.",
-      button: "Hablemos de tu proyecto",
-      note: "Cada proyecto se define según su alcance, viabilidad técnica y objetivos. Las funcionalidades, integraciones y resultados se acuerdan antes de comenzar.",
+      headline: "Únete al acceso anticipado de ARKHA Pay.",
+      body: "Déjanos tu correo y tu país. Confirmar el registro no abre una cuenta ni garantiza disponibilidad.",
+      button: "Registrarme",
+      note: "No te pediremos documentos de identidad ni información bancaria en este sitio.",
     },
   },
 
-  ventures: {
-    eyebrow: "Ventures",
-    headline: "Compañías construidas por Arkha.",
-    subtitle:
-      "Mostramos únicamente iniciativas y proyectos reales en desarrollo activo.",
-    cta: "Construir con Arkha",
-    carouselLabel: "Compañías construidas por Arkha",
-    slideLabel: "{current} de {total}",
-    items: [
-      {
-        key: "arkha",
-        name: "Arkha",
-        tag: "Studio",
-        status: "Prototipo / Investigación",
-        oneLiner: "Infraestructura financiera programable para el comercio global.",
-        cta: "Conoce Arkha",
-      },
-      {
-        key: "pipeline-validation",
-        name: "Próximamente",
-        tag: "Studio pipeline",
-        status: "En validación",
-        oneLiner: "Iniciativa en etapa de validación de mercado y arquitectura de IA.",
-        cta: "",
-      },
-      {
-        key: "pipeline-discovery",
-        name: "Próximamente",
-        tag: "Discovery stage",
-        status: "En investigación",
-        oneLiner: "Exploración de ineficiencias en operaciones transfronterizas.",
-        cta: "",
-      },
-    ],
-    mock: {
-      app: "Liquidación transfronteriza",
-      send: "Envías",
-      receive: "Recibe",
-      rate: "Tipo de cambio",
-      steps: ["Fondeo", "Conversión", "Liquidación"],
-      live: "En curso",
-      concept: "Interfaz conceptual",
-      facts: [
-        { label: "Corredor", value: "MX ⇄ US" },
-        { label: "Liquidación", value: "Programable" },
-        { label: "Rieles", value: "B2B" },
-        { label: "Estado", value: "Prototipo" },
+  business: {
+    hero: {
+      eyebrow: "ARKHA Business",
+      title: "Negocios globales. Finanzas conectadas.",
+      body: "Estamos construyendo una plataforma para que las empresas gestionen pagos internacionales y automaticen operaciones financieras con mayor control y claridad.",
+      cta: "Hablemos de tus operaciones",
+    },
+    capabilities: {
+      eyebrow: "Capacidades previstas",
+      headline: "Lo que estamos construyendo.",
+      note: "Capacidades previstas, sujetas a políticas, autorización y disponibilidad técnica.",
+      items: [
+        "Pagos a proveedores y recepción de cobros internacionales.",
+        "Gestión de beneficiarios, cotizaciones, saldos y seguimiento.",
+        "Roles, límites, aprobaciones y trazabilidad de operaciones.",
+        "Agente financiero integrado: preparación de pagos, lectura de facturas, comparación de rutas y conciliación asistida.",
+        "Automatización y pagos programables sujetos a políticas, autorización y disponibilidad técnica.",
       ],
-      stealth: "Stealth",
-      confidential: "Confidencial",
+    },
+    demo: {
+      eyebrow: "Demostración",
+      headline: "Un pago a un proveedor extranjero, paso a paso.",
+      body: "Ejemplo con datos simulados; no hay ejecución real. El agente prepara y compara, y una persona aprueba.",
+      steps: [
+        "Preparar el pago a un proveedor extranjero.",
+        "Comparar alternativas de ruta.",
+        "Revisar comisión y moneda de destino.",
+        "Solicitar aprobación.",
+      ],
+    },
+    useCases: {
+      eyebrow: "Casos de uso",
+      headline: "Problema, flujo previsto y beneficio buscado.",
+      labels: { problem: "Problema", flow: "Flujo previsto", benefit: "Beneficio buscado" },
+      items: [
+        {
+          title: "Importadores",
+          problem: "Pagar a proveedores en el extranjero implica costos y tiempos poco claros.",
+          flow: "Cotizar, comparar rutas, aprobar y dar seguimiento al pago.",
+          benefit: "Más claridad sobre el costo total antes de pagar.",
+        },
+        {
+          title: "Exportadores",
+          problem: "Cobrar a clientes en otros países es lento y difícil de seguir.",
+          flow: "Recibir cobros internacionales y conciliarlos con la factura.",
+          benefit: "Menos fricción al cobrar y mejor trazabilidad.",
+        },
+        {
+          title: "Pymes con proveedores internacionales",
+          problem: "Pocos recursos para gestionar varios pagos en distintas monedas.",
+          flow: "Un solo lugar con beneficiarios, límites y aprobaciones.",
+          benefit: "Más control con menos trabajo manual.",
+        },
+        {
+          title: "Negocios digitales",
+          problem: "Pagos y cobros recurrentes con equipos y clientes en varios países.",
+          flow: "Pagos programables bajo políticas y autorización.",
+          benefit: "Operaciones repetitivas con reglas claras.",
+        },
+      ],
+    },
+    cta: {
+      headline: "Hablemos de tus operaciones internacionales.",
+      body: "Cuéntanos cómo operas hoy. Te responderemos desde el equipo de ARKHA.",
+      button: "Contactar al equipo",
+      note: "No te pediremos datos financieros sensibles en este sitio.",
     },
   },
 
-  latam: {
-    eyebrow: "Latinoamérica",
-    headline: "Nacidos en Latinoamérica. Construidos para el mundo.",
-    body: [
-      "Latinoamérica está llena de problemas enormes, mercados desatendidos y talento extraordinario.",
-      "Arkha quiere construir desde aquí las compañías que puedan competir globalmente.",
-    ],
-    visionNote:
-      "México es nuestro punto de partida. Latinoamérica es nuestro mercado. El mundo es nuestra ambición.",
-    countries: [
-      { name: "México", role: "Punto de partida y hub transfronterizo", tag: "HQ", core: true },
-      { name: "Brasil", role: "Mayor escala de mercado regional", tag: "Mercado objetivo", core: false },
-      { name: "Colombia", role: "Hub de talento dinámico y desarrollo", tag: "Mercado objetivo", core: false },
-      { name: "Argentina", role: "Densidad técnica e ingeniería de clase mundial", tag: "Mercado objetivo", core: false },
-      { name: "Chile", role: "Ecosistema institucional y estabilidad", tag: "Mercado objetivo", core: false },
-      { name: "Perú", role: "Mercados en expansión y adopción ágil", tag: "Mercado objetivo", core: false },
-    ],
-    disclaimer:
-      "Arkha opera desde México e interactúa con talento y mercados de la región. No afirmamos presencia física en sedes donde aún no se hayan constituido entidades operativas.",
+  technology: {
+    hero: {
+      eyebrow: "Tecnología",
+      title: "Una infraestructura inteligente para mover valor.",
+      body: "ARKHA Settlement Engine es el motor propuesto que compartirán Pay y Business.",
+    },
+    engine: {
+      eyebrow: "ARKHA Settlement Engine",
+      headline: "Del intento de pago al registro de la operación.",
+      body: "Este es el flujo que proponemos. Distinguimos los módulos previstos de las integraciones que estén efectivamente implementadas.",
+      steps: [
+        { title: "Intención de pago", desc: "Una persona o empresa indica qué quiere mover y a quién." },
+        { title: "Validación y autorización", desc: "Reglas, límites y permisos determinan si la operación puede continuar." },
+        { title: "Comparación de rutas y liquidez", desc: "Se compara costo total, disponibilidad, riesgo y tiempo." },
+        { title: "Ejecución", desc: "Mediante un proveedor o una red compatible." },
+        { title: "Registro y conciliación", desc: "La operación queda registrada y conciliada." },
+      ],
+      legend: { planned: "Previsto", implemented: "Implementado" },
+    },
+    modules: {
+      eyebrow: "Módulos",
+      headline: "Cinco piezas, un mismo propósito.",
+      items: [
+        {
+          key: "blockchain",
+          title: "Blockchain",
+          desc: "Representación y liquidación programable de valor mediante redes compatibles.",
+        },
+        {
+          key: "routing",
+          title: "Smart Routing",
+          desc: "Comparar costo total, disponibilidad, riesgo y tiempo de cada ruta.",
+        },
+        {
+          key: "liquidity",
+          title: "Liquidez y compensación",
+          desc: "Investigar agrupación y neteo donde sea viable legal y operativamente.",
+        },
+        {
+          key: "ai",
+          title: "Inteligencia artificial",
+          desc: "Interpretar instrucciones y asistir decisiones. Reglas deterministas y autorización controlan la ejecución.",
+        },
+        {
+          key: "security",
+          title: "Seguridad",
+          desc: "Permisos, auditoría, gestión de claves y controles de cumplimiento como requisitos de diseño, no como certificaciones actuales.",
+        },
+      ],
+    },
+    validation: {
+      eyebrow: "Validación",
+      headline: "Medir antes de prometer.",
+      body: "Nuestra apuesta inicial es reducir el costo total de mover valor. Publicaremos resultados comparativos únicamente cuando existan mediciones verificables, con corredor, importe, moneda, fecha y metodología.",
+    },
   },
 
-  tijuana: {
-    eyebrow: "Tijuana",
-    headline: "Nacidos en Tijuana. Conectados con el mundo.",
-    body: [
-      "Arkha nace en Tijuana, una ciudad en la frontera entre México y Estados Unidos.",
-      "Desde aquí queremos construir compañías capaces de crecer primero en México, después en Latinoamérica y eventualmente competir a nivel global.",
-    ],
-    visionTag: "Visión del corredor binacional · Zona Río",
-    imageAlt: "Espacio de trabajo con vista a Tijuana al atardecer",
-    corridor: [
-      {
-        name: "Tijuana",
-        desc: "Frontera más transitada del mundo, dinamismo industrial y conexión inmediata con California.",
-      },
-      {
-        name: "México",
-        desc: "Base de validación nacional, manufactura avanzada y adopción de tecnología corporativa.",
-      },
-      {
-        name: "Latam",
-        desc: "Expansión en economías conectadas por retos e idiomas comunes.",
-      },
-      {
-        name: "Global",
-        desc: "Soluciones de infraestructura y software con competitividad internacional.",
-      },
+  about: {
+    hero: {
+      eyebrow: "Nosotros",
+      title: "Construimos desde México con una visión global.",
+      body: "México es nuestro origen y Latinoamérica, nuestro mercado inicial. La arquitectura y la ambición son globales.",
+    },
+    origin: {
+      eyebrow: "Origen y propósito",
+      headline: "Arkhḗ: origen, principio, fundamento.",
+      body: "ARKHA está inspirado en arkhḗ, concepto griego que significa origen, principio o fundamento. Nacimos con la convicción de que el movimiento del valor necesita nuevos fundamentos tecnológicos.",
+    },
+    mission: {
+      eyebrow: "Misión y visión",
+      items: [
+        {
+          title: "Misión",
+          body: "Hacer que mover valor sea más sencillo, eficiente y accesible para personas y empresas, empezando por los pagos internacionales.",
+        },
+        {
+          title: "Visión",
+          body: "Desarrollar una nueva arquitectura para el movimiento del valor: interoperable, inteligente y programable.",
+        },
+      ],
+    },
+    principles: {
+      eyebrow: "Cómo lo hacemos",
+      headline: "Principios de comunicación.",
+      items: [
+        "ARKHA es la marca matriz; Pay y Business son productos con igual importancia.",
+        "Mostramos los prototipos y la tecnología en desarrollo como tales.",
+        "No afirmamos disponibilidad, licencias, clientes, socios, tarifas ni tiempos que no estén demostrados.",
+      ],
+    },
+    team: {
+      eyebrow: "Equipo",
+      headline: "Las personas detrás de ARKHA.",
+      members: [
+        { name: "Hugo Ontiveros", role: "Fundador y CEO" },
+        { name: "Ammy", role: "Cofundadora" },
+        { name: "Alex", role: "Cofundador técnico" },
+        { name: "Alejandro", role: "Cofundador técnico" },
+      ],
+    },
+  },
+
+  contact: {
+    hero: {
+      eyebrow: "Contacto",
+      title: "Hablemos.",
+      body: "Si eres usuario, empresa, aliado o inversionista, cuéntanos qué te interesa y te responderemos.",
+    },
+    audiences: [
+      { title: "Usuarios", desc: "Dudas sobre ARKHA Pay y el acceso anticipado." },
+      { title: "Empresas", desc: "Operaciones internacionales y ARKHA Business." },
+      { title: "Aliados", desc: "Proveedores, redes y organizaciones compatibles." },
+      { title: "Inversionistas", desc: "Conversaciones sobre la visión y la etapa actual." },
     ],
   },
 
-  network: {
-    eyebrow: "Network",
-    headline: "Las grandes compañías las construyen grandes personas.",
-    body: "Construir una compañía requiere mucho más que capital. Arkha está creando una red de personas capaces de construirlas.",
-    nodes: [
-      { name: "Founders", role: "Emprendedores obsesionados con problemas reales." },
-      { name: "Engineers", role: "Arquitectos de software y científicos de IA." },
-      { name: "Operators", role: "Líderes de producto, crecimiento y ejecución táctica." },
-      { name: "Investors", role: "Capital paciente con alineación a largo plazo." },
-      { name: "Companies", role: "Organizaciones que aportan validación y desafíos reales." },
-      { name: "Talent", role: "Profesionales de alto rendimiento en toda la región." },
-      { name: "Universities", role: "Vínculos con investigación académica y jóvenes talentos." },
-      { name: "Partners", role: "Ecosistema tecnológico y aliados institucionales." },
-    ],
-    note: "Conectamos capacidades complementarias para maximizar las probabilidades de éxito.",
-  },
-
-  founders: {
-    eyebrow: "Founders",
-    headline: "¿Estás construyendo algo extraordinario?",
-    body: "Buscamos founders ambiciosos que estén construyendo compañías tecnológicas con potencial para transformar mercados.",
-    bullets: [
-      "Inyección de capacidad técnica e IA",
-      "Capital inicial y acompañamiento operativo",
-      "Red de distribución binacional y global",
-    ],
-    cta: "Aplicar a Arkha",
-    meta: ["16 preguntas", "3–5 minutos", "Estricta confidencialidad"],
-  },
-
-  companies: {
-    eyebrow: "Empresas",
-    headline: "¿Quieres construir con IA?",
-    body: "Si eres una startup, PYME o empresa establecida, podemos ayudarte a descubrir dónde la inteligencia artificial puede generar verdadero valor.",
-    pills: [
-      "Diagnóstico de viabilidad tecnológica",
-      "Automatización de operaciones críticas",
-      "Detección de productos de software derivados",
-    ],
-    cta: "Diagnosticar mi empresa",
-    servicesLink: "Explora nuestros servicios",
-  },
-
-  finalCta: {
-    eyebrow: "El futuro comienza hoy",
-    headline: "La próxima gran compañía de Latinoamérica podría comenzar aquí.",
-    subheadline: "Construyámosla.",
-    primary: "Construir con Arkha",
-    secondary: "Diagnosticar mi empresa",
+  legal: {
+    draftNotice: "Borrador sujeto a revisión legal. Este texto no es la versión final.",
+    contactNote: "Para ejercer tus derechos o resolver dudas, escríbenos desde la página de contacto.",
+    contactCta: "Ir a contacto",
+    privacy: {
+      eyebrow: "Privacidad",
+      title: "Aviso de privacidad",
+      sections: [
+        {
+          title: "Qué datos recopilamos",
+          body: "Solo los que tú nos envías en los formularios: correo, país, nombre, empresa y el mensaje que escribas. Recopilamos el mínimo necesario.",
+        },
+        {
+          title: "Para qué los usamos",
+          body: "Para registrar tu interés en el acceso anticipado, responder tus solicitudes de contacto y avisarte de novedades de ARKHA.",
+        },
+        {
+          title: "Lo que no pedimos",
+          body: "En este sitio no solicitamos documentos de identidad, información bancaria ni datos financieros sensibles.",
+        },
+        {
+          title: "Dónde se guardan",
+          body: "En un almacenamiento aprobado por el equipo, con acceso restringido. No vendemos tus datos.",
+        },
+        {
+          title: "Analítica y cookies",
+          body: "No activamos analítica no esencial sin revisar el consentimiento aplicable. Solo guardamos una cookie con tu preferencia de idioma.",
+        },
+      ],
+    },
+    terms: {
+      eyebrow: "Términos",
+      title: "Términos de uso",
+      sections: [
+        {
+          title: "Sitio informativo",
+          body: "Este sitio presenta a ARKHA y sus productos en desarrollo. No es una oferta de servicios financieros ni permite abrir cuentas.",
+        },
+        {
+          title: "Productos en desarrollo",
+          body: "ARKHA Pay y ARKHA Business son prototipos y tecnología en desarrollo. Las pantallas de demostración usan datos ficticios. No garantizamos disponibilidad, tarifas ni tiempos.",
+        },
+        {
+          title: "Registro de interés",
+          body: "Registrarte en el acceso anticipado confirma tu interés; no abre una cuenta ni crea una relación contractual.",
+        },
+        {
+          title: "Contenido",
+          body: "La información del sitio puede cambiar a medida que avance el desarrollo. Las menciones a posibilidades futuras no son compromisos de lanzamiento.",
+        },
+      ],
+    },
   },
 
   footer: {
-    tagline: "Construimos las empresas del futuro.",
-    location: "Tijuana · México · Latinoamérica",
+    tagline: "Mueve valor como información.",
     columns: [
       {
-        title: "Studio",
+        title: "Productos",
         links: [
-          { label: "Nuestra tesis", href: "#tesis" },
-          { label: "Cómo construimos", href: "#como-construimos" },
-          { label: "Inteligencia artificial", href: "#ia" },
-          { label: "Modelos de trabajo", href: "#modelos" },
-          { label: "Soluciones", href: "#soluciones" },
+          { label: "ARKHA Pay", href: "/pay" },
+          { label: "ARKHA Business", href: "/business" },
         ],
       },
       {
-        title: "Ventures",
+        title: "Compañía",
         links: [
-          { label: "Arkha", href: "#ventures" },
-          { label: "Pipeline en validación", href: "#ventures" },
-          { label: "Arkha AI", href: "#arkha-ai" },
+          { label: "Tecnología", href: "/technology" },
+          { label: "Nosotros", href: "/about" },
+          { label: "Contacto", href: "/contact" },
         ],
       },
       {
-        title: "Ecosistema",
+        title: "Legal",
         links: [
-          { label: "Latinoamérica", href: "#latam" },
-          { label: "Tijuana", href: "#tijuana" },
-          { label: "Network", href: "#network" },
+          { label: "Privacidad", href: "/privacy" },
+          { label: "Términos", href: "/terms" },
         ],
       },
     ],
-    access: {
-      title: "Acceso",
-      founder: "Aplicar como founder",
-      diagnostic: "Diagnosticar mi empresa",
-    },
+    stageNotice:
+      "ARKHA se encuentra en etapa de desarrollo. Los productos y capacidades descritos son prototipos o están previstos; no representan servicios disponibles.",
     rights: "Todos los derechos reservados.",
   },
 
   forms: {
-    requiredHint: "Obligatorio",
-    error: "No pudimos enviar el formulario. Revisa tus datos e inténtalo de nuevo en unos minutos.",
-    founder: {
-      eyebrow: "Arkha Ventures",
-      title: "Aplicación para founders",
-      subtitle: "Evaluamos rigor técnico, claridad de problema y velocidad de ejecución.",
-      groups: [
-        "Datos del founder y empresa",
-        "La oportunidad y el producto",
-        "Etapa, tracción y equipo",
-        "Capital, por qué Arkha y deck",
-      ],
+    requiredHint: "obligatorio",
+    error: "No pudimos enviar tu información. Revisa los datos e inténtalo de nuevo.",
+    privacyLink: "Aviso de privacidad",
+    pay: {
+      eyebrow: "ARKHA Pay · En desarrollo",
+      title: "Únete al acceso anticipado",
+      subtitle: "Confirmar el registro no abre una cuenta ni garantiza disponibilidad.",
       fields: {
-        name: { label: "Nombre completo", placeholder: "Ej. Mateo Rivera" },
-        email: { label: "Email de contacto", placeholder: "mateo@startup.com" },
-        linkedin: { label: "Perfil de LinkedIn", placeholder: "https://linkedin.com/in/…" },
-        company: { label: "Nombre de la empresa o proyecto", placeholder: "Nombre de la empresa o proyecto" },
-        website: { label: "Sitio web o demo (si existe)", placeholder: "https://tuempresa.com" },
-        whatBuilding: {
-          label: "¿Qué estás construyendo?",
-          placeholder: "Describe en pocas oraciones la tecnología o producto…",
-        },
-        problemSolving: {
-          label: "¿Qué problema estás resolviendo?",
-          placeholder: "¿Cuál es la ineficiencia económica, operativa o estructural que estás atacando?",
-        },
-        whoCustomer: {
-          label: "¿Quién es tu cliente?",
-          placeholder: "Ej. Empresas medianas de logística en México, exportadores agrícolas…",
-        },
-        stage: { label: "Etapa actual", placeholder: "" },
-        revenue: { label: "Ingresos (MRR / ARR actual)", placeholder: "Ej. Pre-ingresos / $5k USD MRR / $120k ARR" },
-        traction: {
-          label: "Tracción actual (usuarios, pilotos, etc.)",
-          placeholder: "Métricas clave, pilotos en curso, cartas de intención o volumen transaccionado…",
-        },
-        team: {
-          label: "Equipo (founders, roles clave y dedicación)",
-          placeholder: "Ej. 2 co-founders técnicos tiempo completo, 1 lead comercial",
-        },
-        capitalRaised: { label: "Capital levantado hasta la fecha", placeholder: "Bootstrapped / $50k FF / etc." },
-        capitalSought: {
-          label: "Capital buscado o necesidades inmediatas",
-          placeholder: "Ej. $150k – $300k USD para acelerar producto e IA",
-        },
-        whyKarvo: {
-          label: "¿Por qué Arkha?",
-          placeholder: "¿Qué valor esperas de nuestro estudio y capacidad técnica?",
-        },
-        pitchDeck: {
-          label: "Enlace al pitch deck (Google Drive, DocSend, etc.)",
-          placeholder: "https://docsend.com/… o enlace público de Google Drive",
-        },
+        email: { label: "Correo electrónico", placeholder: "tu@correo.com" },
+        country: { label: "País", placeholder: "México" },
+        useCase: { label: "Uso principal (opcional)", placeholder: "Recibir pagos de clientes en el extranjero" },
+        consent: { label: "Acepto que ARKHA use estos datos para avisarme del acceso anticipado.", placeholder: "" },
       },
-      stageOptions: [
-        "Idea / Conceptualización",
-        "Prototipo / MVP funcional",
-        "Primeros clientes / Pilotos",
-        "Tracción / Crecimiento",
-      ],
-      submit: "Enviar aplicación",
-      submitting: "Enviando aplicación…",
-      successTitle: "Aplicación recibida",
-      successMessage:
-        "Nuestro equipo revisará tu aplicación y nos pondremos en contacto contigo si hay alineación estratégica.",
-      confidentiality: "Estricta confidencialidad",
+      submit: "Registrarme",
+      submitting: "Enviando…",
+      successTitle: "Registro recibido",
+      successMessage: "Gracias. Te avisaremos cuando haya novedades. Esto no abre una cuenta.",
+      note: "No pedimos documentos ni datos bancarios.",
     },
-    diagnostic: {
-      eyebrow: "Arkha AI",
-      title: "Diagnóstico Arkha AI",
-      subtitle:
-        "Descubramos cómo la IA puede optimizar tus procesos críticos y abrir nuevas oportunidades de negocio.",
+    business: {
+      eyebrow: "ARKHA Business · En desarrollo",
+      title: "Hablemos de tus operaciones internacionales",
+      subtitle: "Cuéntanos cómo operas hoy. No necesitamos datos financieros sensibles.",
       fields: {
-        company: { label: "Nombre de la empresa", placeholder: "Nombre de la empresa u organización" },
-        contact: { label: "Persona de contacto y cargo", placeholder: "Ej. Sofía Morales, COO" },
-        email: { label: "Correo electrónico corporativo", placeholder: "sofia@empresa.com" },
-        industry: { label: "Sector / Industria", placeholder: "Logística, manufactura, retail, servicios financieros…" },
-        challenge: {
-          label: "¿Qué proceso u operación presenta mayor fricción o costo?",
-          placeholder: "Describe brevemente la fricción operativa, el volumen de tareas manuales o el cuello de botella a resolver…",
-        },
+        name: { label: "Nombre", placeholder: "" },
+        email: { label: "Correo laboral", placeholder: "nombre@empresa.com" },
+        company: { label: "Empresa", placeholder: "" },
+        country: { label: "País", placeholder: "México" },
+        volume: { label: "Volumen mensual (opcional)", placeholder: "Prefiero no decirlo" },
+        need: { label: "Necesidad principal", placeholder: "Por ejemplo: pagar a proveedores en el extranjero" },
+        consent: { label: "Acepto que ARKHA use estos datos para responder mi solicitud.", placeholder: "" },
       },
-      submit: "Solicitar diagnóstico",
+      volumeOptions: [
+        "Menos de US$10,000",
+        "US$10,000 a US$50,000",
+        "US$50,000 a US$250,000",
+        "Más de US$250,000",
+      ],
+      submit: "Enviar solicitud",
       submitting: "Enviando…",
       successTitle: "Solicitud recibida",
-      successMessage: "Un miembro de nuestro equipo te contactará pronto.",
-      confidentiality: "Confidencialidad garantizada",
+      successMessage: "Gracias. Un miembro del equipo te contactará.",
+      note: "No pedimos datos financieros sensibles.",
     },
-    arkha: {
-      eyebrow: "Venture 01 · Arkha Studio",
-      title: "Arkha",
-      subtitle: "AI × Blockchain × Infraestructura financiera",
-      statusLabel: "Estado",
-      status: "Prototipo / Investigación",
-      desc: "Infraestructura financiera programable para el comercio global.",
-      details:
-        "Arkha desarrolla rieles financieros programables diseñados específicamente para agilizar y asegurar pagos y liquidaciones en operaciones de comercio exterior entre México, Estados Unidos y América Latina.",
-      facts: [
-        { label: "Enfoque técnico", value: "Rieles de liquidación transfronteriza y contratos programables." },
-        { label: "Corredor principal", value: "Comercio B2B entre México, Estados Unidos y América Latina." },
+    contact: {
+      eyebrow: "Contacto",
+      title: "Escríbenos",
+      subtitle: "Cuéntanos quién eres y qué te interesa.",
+      fields: {
+        name: { label: "Nombre", placeholder: "" },
+        email: { label: "Correo electrónico", placeholder: "tu@correo.com" },
+        type: { label: "Soy…", placeholder: "Selecciona una opción" },
+        message: { label: "Mensaje", placeholder: "" },
+        consent: { label: "Acepto que ARKHA use estos datos para responder mi mensaje.", placeholder: "" },
+      },
+      typeOptions: ["Usuario", "Empresa", "Aliado", "Inversionista"],
+      submit: "Enviar mensaje",
+      submitting: "Enviando…",
+      successTitle: "Mensaje recibido",
+      successMessage: "Gracias por escribirnos. Te responderemos pronto.",
+      note: "Usamos tus datos solo para responderte.",
+    },
+  },
+
+  mock: {
+    pay: {
+      balance: "Saldo",
+      balanceValue: "US$ 1,250.00",
+      recent: "Movimientos",
+      rows: [
+        { name: "Pago de cliente", amount: "+ US$ 400.00" },
+        { name: "Envío a familia", amount: "− US$ 150.00" },
+        { name: "Depósito", amount: "+ US$ 300.00" },
       ],
-      footnote: "Desarrollo activo en Arkha Studio",
+      send: "Enviar",
+      receive: "Recibir",
+      quoteTitle: "Cotización",
+      quoteRows: [
+        { label: "Envías", value: "US$ 200.00" },
+        { label: "Comisión", value: "US$ 2.00" },
+        { label: "Tipo de cambio", value: "18.00 MXN" },
+        { label: "Tiempo estimado", value: "~ 10 min" },
+      ],
+      quoteTotal: "Recibe",
+      quoteTotalValue: "MXN 3,564.00",
+      reviewTitle: "Revisa antes de confirmar",
+      reviewRows: [
+        { label: "Destinatario", value: "Ana R." },
+        { label: "Monto", value: "US$ 200.00" },
+        { label: "Comisión", value: "US$ 2.00" },
+      ],
+      confirm: "Confirmar envío",
+      assistant: "El asistente explica los costos; tú confirmas.",
+    },
+    business: {
+      balance: "Saldo",
+      balanceValue: "US$ 48,200",
+      pending: "Pagos pendientes",
+      pendingValue: "3",
+      activity: "Actividad",
+      activityRows: [
+        { name: "Proveedor A", status: "Pendiente de aprobación", amount: "US$ 5,400" },
+        { name: "Proveedor B", status: "Programado", amount: "US$ 2,150" },
+        { name: "Cobro cliente C", status: "Recibido", amount: "US$ 9,800" },
+      ],
+      agentTitle: "Agente financiero",
+      agentMessage: "Preparé el pago a Proveedor A y comparé 3 rutas. La ruta 2 tiene el menor costo total. ¿Solicito aprobación?",
+      approve: "Solicitar aprobación",
     },
   },
 

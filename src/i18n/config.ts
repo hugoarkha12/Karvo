@@ -12,6 +12,17 @@ export const ogLocales: Record<Locale, string> = {
   en: "en_US",
 };
 
+/** Rutas del sitio (sin idioma). `""` es la portada. */
+export const pages = ["", "/pay", "/business", "/technology", "/about", "/contact", "/privacy", "/terms"] as const;
+
+export type PagePath = (typeof pages)[number];
+
+/** URL de una página en un idioma: `href("es", "/pay")` → `/es/pay`. */
+export function href(locale: Locale, path: string) {
+  const [pathname = "", hash] = path.split("#");
+  return `/${locale}${pathname === "/" ? "" : pathname}${hash ? `#${hash}` : ""}`;
+}
+
 export function hasLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }

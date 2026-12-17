@@ -14,14 +14,14 @@ export function SectionHeader({
 }: {
   eyebrow: string;
   headline: string;
-  tone?: "light" | "dark";
+  tone?: "light" | "blue";
   aside?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className={cn("grid gap-8 lg:grid-cols-12 lg:gap-12", className)}>
       <div className="lg:col-span-6">
-        <Eyebrow className={tone === "dark" ? "text-on-dark-soft" : undefined}>{eyebrow}</Eyebrow>
+        <Eyebrow className={tone === "blue" ? "text-on-dark-soft" : undefined}>{eyebrow}</Eyebrow>
         <h2 data-anim="title" className="text-h2 text-balance">
           {headline}
         </h2>
